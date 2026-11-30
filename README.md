@@ -114,10 +114,10 @@ To use a different k6 version, pass the `K6_VERSION` build argument and update a
 docker build -t k6-tester --build-arg K6_VERSION=v1.4.2 .
 ```
 
-A published image is also available, [weihanli/k6-tester](https://hub.docker.com/r/weihanli/k6-tester/tags):
+A published image is also available, [k6tester/k6tester](https://hub.docker.com/r/k6tester/k6tester/tags):
 
 ```bash
-docker run --rm -p 8080:8080 weihanli/k6-tester
+docker run --rm -p 8080:8080 k6tester/k6tester
 ```
 
 ## API endpoints
@@ -131,7 +131,7 @@ docker run --rm -p 8080:8080 weihanli/k6-tester
 - **`[error] k6 executable not found`** – Install the [k6 CLI](https://k6.io/docs/get-started/installation/) or ensure it is on your `PATH`. The API intentionally surfaces this message so users know why runs fail.
 - **No output appears while running** – Confirm your browser supports streaming `fetch` responses. Older browsers may buffer until completion; use an up-to-date Chromium, Firefox, or Edge build.
 - **Generated scripts look stale** – The UI only regenerates scripts when form input changes. Click **Generate script** after editing fields, or switch to manual mode for hand-written updates.
-- **Docker run fails on Apple Silicon** – Build the image locally with Buildx (`docker build --platform linux/amd64,linux/arm64 …`) or pull the published multi-arch image `weihanli/k6-tester`.
+- **Docker run fails on Apple Silicon** – Build the image locally with Buildx (`docker build --platform linux/amd64,linux/arm64 …`) or pull the published multi-arch image `k6tester/k6tester`.
 
 ## Local development notes
 
