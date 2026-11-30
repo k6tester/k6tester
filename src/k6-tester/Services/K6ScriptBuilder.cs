@@ -159,13 +159,13 @@ public partial class K6ScriptBuilder : IK6ScriptBuilder
     private static string BuildRequestLine(string method) =>
         method switch
         {
-            "POST" or "PUT" or "PATCH" => $"http.{method.ToLowerInvariant()}(url, payload, params)",
+            "POST" or "PUT" or "PATCH" or "QUERY" => $"http.{method.ToLowerInvariant()}(url, payload, params)",
             "DELETE" => "http.del(url, params)",
             _ => "http.get(url, params)"
         };
 
     private static bool RequiresPayload(string method) =>
-        method is "POST" or "PUT" or "PATCH";
+        method is "POST" or "PUT" or "PATCH" or "QUERY";
 
     private static string NormalizeMethod(string? method)
     {
@@ -175,7 +175,7 @@ public partial class K6ScriptBuilder : IK6ScriptBuilder
         }
 
         var normalized = method.Trim().ToUpperInvariant();
-        return normalized is "GET" or "POST" or "PUT" or "PATCH" or "DELETE"
+        return normalized is "GET" or "POST" or "PUT" or "PATCH" or "DELETE" or "QUERY"
             ? normalized
             : "GET";
     }
