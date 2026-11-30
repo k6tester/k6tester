@@ -289,6 +289,26 @@ public class K6ScriptBuilderTests
         Assert.DoesNotContain("payload", script);
     }
 
+    [Theory]
+    [InlineData("QUERY")]
+    [InlineData("query")]
+    [InlineData("Query")]
+    public void BuildScript_WithQueryMethod_GeneratesCorrectHttpCall(string method)
+    {
+        var config = new K6LoadTestConfig
+        {
+            TestName = "QueryTest",
+            TargetUrl = "https://example.com/api/search",
+            HttpMethod = method,
+            Payload = "{\"term\":\"k6\"}"
+        };
+
+        var script = _k6ScriptBuilder.BuildScript(config).Script;
+
+        Assert.Contains("http.query(url, payload, params)", script);
+        Assert.Contains("const payload = `", script);
+    }
+
     [Fact]
     public void BuildScript_WithNullTestName_UsesDefaultScenarioName()
     {

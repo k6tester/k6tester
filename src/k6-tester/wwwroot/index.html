@@ -716,6 +716,7 @@
                 <option value="PUT">PUT</option>
                 <option value="PATCH">PATCH</option>
                 <option value="DELETE">DELETE</option>
+                <option value="QUERY">QUERY</option>
               </select>
             </div>
             <div id="durationGroup">
@@ -806,7 +807,7 @@
           <div id="payloadGroup">
             <label for="payload">Request payload</label>
             <textarea id="payload" name="payload" placeholder='{"example":"value"}'></textarea>
-            <div class="helper">Only used for POST, PUT and PATCH requests</div>
+            <div class="helper">Only used for POST, PUT, PATCH and QUERY requests</div>
           </div>
 
           <div class="actions" style="justify-content: flex-end;">
@@ -1427,7 +1428,7 @@
 
     function onMethodChange() {
       const method = httpMethodSelect.value;
-      payloadGroup.style.display = ["POST", "PUT", "PATCH"].includes(method) ? "block" : "none";
+      payloadGroup.style.display = ["POST", "PUT", "PATCH", "QUERY"].includes(method) ? "block" : "none";
     }
 
     function gatherStages() {
@@ -1546,7 +1547,7 @@
         output: buildOutputPayload(formData)
       };
 
-      if (!["POST", "PUT", "PATCH"].includes(method)) {
+      if (!["POST", "PUT", "PATCH", "QUERY"].includes(method)) {
         payload.payload = "";
       }
 
