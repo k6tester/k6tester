@@ -25,7 +25,4 @@ jobs:
         run: dotnet build k6-tester.slnx -c Release --no-restore
 
       - name: Test
-        run: |
-          cd test/k6-tester.Tests/
-          dotnet add package GitHubActionsTestLogger
-          dotnet test -c Release --logger "GitHubActions"
+        run: dotnet test --project test/k6-tester.Tests/k6-tester.Tests.csproj -c Release --no-build
