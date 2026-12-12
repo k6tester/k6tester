@@ -87,13 +87,7 @@ The builder emits deterministic script content, making it easy to check into ver
 ## Testing
 
 ```bash
-dotnet test test/k6-tester.Tests/k6-tester.Tests.csproj --configuration Release --no-build
-```
-
-Optional coverage:
-
-```bash
-dotnet test test/k6-tester.Tests/k6-tester.Tests.csproj --configuration Release --no-build /p:CollectCoverage=true /p:CoverletOutputFormat=opencover
+dotnet test --project test/k6-tester.Tests/k6-tester.Tests.csproj --configuration Release --no-build
 ```
 
 ## Docker
