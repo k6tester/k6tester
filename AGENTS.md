@@ -8,7 +8,7 @@ This document is for automated coding agents that need precise, repeatable instr
 
 1. Restore once per session: `dotnet restore k6-tester.slnx`.
 2. Build Release (CI parity): `dotnet build k6-tester.slnx --configuration Release --no-restore`.
-3. Test Release (no build): `dotnet test test/k6-tester.Tests/k6-tester.Tests.csproj --configuration Release --no-build`.
+3. Test Release (no build): `dotnet test --project test/k6-tester.Tests/k6-tester.Tests.csproj --configuration Release --no-build`.
 4. Launch the app when you need manual verification: `dotnet run --project src/k6-tester/k6-tester.csproj`.
 5. Before exercising the **Run with k6** button or the `/api/k6/run` endpoint locally, run `k6 version` to ensure the CLI is on `PATH`; missing binaries intentionally surface as streamed `[error]` messages.
 
@@ -32,10 +32,8 @@ This document is for automated coding agents that need precise, repeatable instr
 ## Running Tests
 
 - Primary test command (mirrors CI):\
-  `dotnet test test/k6-tester.Tests/k6-tester.Tests.csproj --configuration Release --no-build`
+  `dotnet test --project test/k6-tester.Tests/k6-tester.Tests.csproj --configuration Release --no-build`
 - Tests rely only on deterministic string output from `K6ScriptBuilder`; they do not execute the k6 binary. Continue that pattern—avoid spawning external processes in unit tests.
-- Coverage is optional but available via coverlet:\
-  `dotnet test ... /p:CollectCoverage=true /p:CoverletOutputFormat=opencover`
 
 ## Local Execution
 
