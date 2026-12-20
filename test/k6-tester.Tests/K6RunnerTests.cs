@@ -17,7 +17,7 @@ public class K6RunnerTests
             stdout: new[] { "stub stdout line" },
             stderr: new[] { "stub stderr line" }));
 
-        await runner.RunAsync("console.log('ok');", "sample-script.js", output, default);
+        await runner.RunAsync("console.log('ok');", "sample-script.js", output, TestContext.Current.CancellationToken);
 
         var text = Encoding.UTF8.GetString(output.ToArray());
         Assert.Contains("[out] stub stdout line", text);
@@ -46,7 +46,7 @@ public class K6RunnerTests
         using var output = new MemoryStream();
         var runner = new K6Runner(new FailingProcessRunner());
 
-        await runner.RunAsync("console.log('fail');", "fail.js", output, default);
+        await runner.RunAsync("console.log('fail');", "fail.js", output, TestContext.Current.CancellationToken);
 
         var text = Encoding.UTF8.GetString(output.ToArray());
         Assert.Contains("[error] Failed to start k6 process.", text);
@@ -61,7 +61,7 @@ public class K6RunnerTests
             stderr: new[] { "test failed" },
             exitCode: 1));
 
-        await runner.RunAsync("console.log('test');", "test.js", output, default);
+        await runner.RunAsync("console.log('test');", "test.js", output, TestContext.Current.CancellationToken);
 
         var text = Encoding.UTF8.GetString(output.ToArray());
         Assert.Contains("[out] running test", text);
@@ -77,7 +77,7 @@ public class K6RunnerTests
             stdout: new[] { "line 1", "line 2", "line 3" },
             stderr: Array.Empty<string>()));
 
-        await runner.RunAsync("console.log('test');", "test.js", output, default);
+        await runner.RunAsync("console.log('test');", "test.js", output, TestContext.Current.CancellationToken);
 
         var text = Encoding.UTF8.GetString(output.ToArray());
         Assert.Contains("[out] line 1", text);
@@ -93,7 +93,7 @@ public class K6RunnerTests
             stdout: Array.Empty<string>(),
             stderr: new[] { "error 1", "error 2" }));
 
-        await runner.RunAsync("console.log('test');", "test.js", output, default);
+        await runner.RunAsync("console.log('test');", "test.js", output, TestContext.Current.CancellationToken);
 
         var text = Encoding.UTF8.GetString(output.ToArray());
         Assert.Contains("[err] error 1", text);
@@ -108,7 +108,7 @@ public class K6RunnerTests
             stdout: new[] { "test output" },
             stderr: Array.Empty<string>()));
 
-        await runner.RunAsync("console.log('test');", "", output, default);
+        await runner.RunAsync("console.log('test');", "", output, TestContext.Current.CancellationToken);
 
         var text = Encoding.UTF8.GetString(output.ToArray());
         Assert.Contains("[exit] k6 exited with code 0.", text);
@@ -122,7 +122,7 @@ public class K6RunnerTests
             stdout: new[] { "test output" },
             stderr: Array.Empty<string>()));
 
-        await runner.RunAsync("console.log('test');", null, output, default);
+        await runner.RunAsync("console.log('test');", null, output, TestContext.Current.CancellationToken);
 
         var text = Encoding.UTF8.GetString(output.ToArray());
         Assert.Contains("[exit] k6 exited with code 0.", text);
@@ -136,7 +136,7 @@ public class K6RunnerTests
             stdout: Array.Empty<string>(),
             stderr: Array.Empty<string>()));
 
-        await runner.RunAsync("console.log('test');", "test.js", output, default);
+        await runner.RunAsync("console.log('test');", "test.js", output, TestContext.Current.CancellationToken);
 
         var text = Encoding.UTF8.GetString(output.ToArray());
         Assert.DoesNotContain("[out]", text);
@@ -165,7 +165,7 @@ public class K6RunnerTests
             }
         };
 
-        await runner.RunAsync("console.log('ok');", "test.js", output, default, outputConfig);
+        await runner.RunAsync("console.log('ok');", "test.js", output, TestContext.Current.CancellationToken, outputConfig);
 
         var args = capturingRunner.CapturedStartInfo!.ArgumentList;
         Assert.Contains("--out", args);
@@ -197,7 +197,7 @@ public class K6RunnerTests
             }
         };
 
-        await runner.RunAsync("console.log('ok');", "test.js", output, default, outputConfig);
+        await runner.RunAsync("console.log('ok');", "test.js", output, TestContext.Current.CancellationToken, outputConfig);
 
         var env = capturingRunner.CapturedStartInfo!.Environment;
         Assert.Equal("localhost:4318", env["K6_OTEL_HTTP_EXPORTER_ENDPOINT"]);
@@ -225,7 +225,7 @@ public class K6RunnerTests
             }
         };
 
-        await runner.RunAsync("console.log('ok');", "test.js", output, default, outputConfig);
+        await runner.RunAsync("console.log('ok');", "test.js", output, TestContext.Current.CancellationToken, outputConfig);
 
         var args = capturingRunner.CapturedStartInfo!.ArgumentList;
         Assert.Contains("--out", args);
@@ -253,7 +253,7 @@ public class K6RunnerTests
             Url = "http://localhost:8086/k6"
         };
 
-        await runner.RunAsync("console.log('ok');", "test.js", output, default, outputConfig);
+        await runner.RunAsync("console.log('ok');", "test.js", output, TestContext.Current.CancellationToken, outputConfig);
 
         var args = capturingRunner.CapturedStartInfo!.ArgumentList;
         Assert.Contains("--out", args);
@@ -269,7 +269,7 @@ public class K6RunnerTests
             stderr: Array.Empty<string>());
         var runner = new K6Runner(capturingRunner);
 
-        await runner.RunAsync("console.log('ok');", "test.js", output, default);
+        await runner.RunAsync("console.log('ok');", "test.js", output, TestContext.Current.CancellationToken);
 
         var args = capturingRunner.CapturedStartInfo!.ArgumentList;
         Assert.DoesNotContain("--out", args);
